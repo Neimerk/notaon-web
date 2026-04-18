@@ -1,28 +1,64 @@
 @import "tailwindcss";
 
+/* Importação do CSS do KaTeX para renderizar as fórmulas da BrasUX API corretamente */
+@import "katex/dist/katex.min.css";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8faf9; /* Fundo levemente acinzentado/esverdeado do seu layout */
+  --foreground: #0f3d2e; /* O verde escuro profundo da sua marca */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Removendo o modo escuro automático para manter a consistência da marca NotaOn,
+   garantindo que o Material de Apoio seja sempre legível.
+*/
 
 body {
   margin: 0;
   padding: 0;
-  background: transparent;
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Garante que o body não trave o scroll que o main precisa fazer */
+  overflow-x: hidden; 
+}
+
+/* ESTILIZAÇÃO DA BARRA DE ROLAGEM (UI/UX)
+   Para que o scroll no Ubuntu/Windows fique elegante como no seu layout 
+*/
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #10b981; /* Emerald-500 */
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #059669; /* Emerald-600 */
+}
+
+/* AJUSTE PARA O LATEX RENDERER
+   Garante que fórmulas longas não quebrem o layout em telas menores 
+*/
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1rem 0;
+}
+
+/* Reset básico para garantir que o flex-1 h-screen funcione no seu page.tsx */
+html, body {
+  height: 100%;
 }

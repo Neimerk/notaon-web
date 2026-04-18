@@ -1,16 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Gera a pasta /out com arquivos HTML/CSS/JS estáticos
-  output: 'export',
+  // output: 'export', // Descomente se for gerar apenas HTML/CSS/JS estáticos
   
-  // Necessário para que imagens funcionem em hospedagens sem Node.js (Locaweb)
   images: {
     unoptimized: true,
   },
-
-  // Garante que o Next.js não tente adicionar barras extras no final das URLs
   trailingSlash: true,
+  
+  // Otimização para os pacotes de LaTeX que instalamos
+  transpilePackages: ['katex', 'react-markdown', 'rehype-katex', 'remark-math'],
 };
 
 export default nextConfig;

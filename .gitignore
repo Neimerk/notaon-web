@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# --- DEPENDÊNCIAS ---
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +8,38 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# --- BUILD E OUTPUT ---
 /.next/
 /out/
-
-# production
 /build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
 
-# misc
-.DS_Store
-*.pem
+# --- SEGURANÇA E AMBIENTE (CRÍTICO) ---
+# Bloqueia todos os arquivos de variáveis de ambiente para não vazar chaves da API
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.development
+.env.production
 
-# debug
+# --- LOGS E DEBUG ---
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
+# --- SISTEMA E FERRAMENTAS ---
+.DS_Store
+*.pem
 .vercel
+.vscode/*
+!.vscode/extensions.json
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# --- BRASUX ESPECÍFICO ---
+# Se você gerar arquivos de log da API Python aqui, adicione:
+*.log
+__pycache__/

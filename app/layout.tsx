@@ -1,30 +1,25 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+"use client"; // Alterado para Client para gerenciar UI dinâmica
+
+import { usePathname } from "next/navigation";
+import { StudyProvider } from "@/context/StudyContext";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
-  title: "NotaOn",
-  description: "Curso preparatório com método e clareza",
-};
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  
+  // Define que qualquer rota que comece com /sala-de-aula entra em Modo Fullscreen
+  const isStudyMode = pathname.startsWith("/sala-de-aula");
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
   return (
     <html lang="pt-BR">
       <body className="bg-white text-[#171717]">
-        <Header />
+        <StudyProvider>
 
-        {/* Espaço do header */}
-        <main className="pt-20 min-h-screen">
-          {children}
-        </main>
+          <main className={`${!isStudyMode ? "pt-20 min-h-screen" : "h-screen w-full overflow-hidden"}`}>
+            {children}
+          </main>
 
-        <Footer />
+        </StudyProvider>
       </body>
     </html>
   );
